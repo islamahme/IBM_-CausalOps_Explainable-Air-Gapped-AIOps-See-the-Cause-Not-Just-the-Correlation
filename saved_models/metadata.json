@@ -1,0 +1,72 @@
+{
+  "timestamp": "20260628_160037",
+  "version": "v1.0",
+  "model_weights": {
+    "multitask": 0.2702702702702703,
+    "gnn": 0.25675675675675674,
+    "ode": 0.24324324324324326,
+    "symbolic": 0.22972972972972974
+  },
+  "config": {
+    "time_col": "timestamp",
+    "target_col": "is_fault",
+    "feature_dim": 16,
+    "latent_dim": 32,
+    "epochs": 15,
+    "batch_size": 64,
+    "test_size": 0.2
+  },
+  "train_data_shape": [
+    57600,
+    227
+  ],
+  "n_features": 9,
+  "n_rules_extracted": 14,
+  "device": "cuda",
+  "ram_used_mb": 2060.6796875,
+  "net_consumed_mb": 0.0,
+  "error_log_size": 28,
+  "per_model_scores": {
+    "MultiTask": {
+      "f1_macro": 0.6167014847074819,
+      "accuracy": 0.7618055555555555,
+      "roc_auc": 0.8298843212175284,
+      "report": "              precision    recall  f1-score   support\n\n           0       0.74      1.00      0.85     39660\n           1       1.00      0.24      0.38     17940\n\n    accuracy                           0.76     57600\n   macro avg       0.87      0.62      0.62     57600\nweighted avg       0.82      0.76      0.71     57600\n"
+    },
+    "GNN": {
+      "f1_macro": 0.6299555930636768,
+      "accuracy": 0.7775847089487402,
+      "roc_auc": 0.0,
+      "report": "              precision    recall  f1-score   support\n\n           0       0.76      1.00      0.86       811\n           1       1.00      0.25      0.40       340\n\n    accuracy                           0.78      1151\n   macro avg       0.88      0.62      0.63      1151\nweighted avg       0.83      0.78      0.73      1151\n"
+    },
+    "NeuralODE": {
+      "f1_macro": 0.4300158716566104,
+      "accuracy": 0.6855,
+      "roc_auc": 0.5534873525424707,
+      "report": "              precision    recall  f1-score   support\n\n           0       0.62      0.03      0.05       635\n           1       0.69      0.99      0.81      1365\n\n    accuracy                           0.69      2000\n   macro avg       0.65      0.51      0.43      2000\nweighted avg       0.66      0.69      0.57      2000\n"
+    },
+    "NeuroSymbolic": {
+      "f1_macro": 0.570063686324324,
+      "accuracy": 0.7311284722222222,
+      "roc_auc": 0.0,
+      "report": "              precision    recall  f1-score   support\n\n           0       0.73      0.98      0.83     39660\n           1       0.78      0.19      0.31     17940\n\n    accuracy                           0.73     57600\n   macro avg       0.75      0.58      0.57     57600\nweighted avg       0.74      0.73      0.67     57600\n"
+    },
+    "PINN": {
+      "avg_constraint_loss": 10.25539380311966,
+      "violation_rate": "10.255394",
+      "f1_macro": 0.0,
+      "report": "PINN avg constraint loss: 10.255394"
+    },
+    "MetaLearner": {
+      "f1_macro": 0.375,
+      "accuracy": 0.375,
+      "report": "Meta few-shot F1 (support=100): 0.3750"
+    },
+    "Adversarial": {
+      "f1_macro": 0.38080495356037153,
+      "accuracy": 0.615,
+      "robustness": 0.6174866819738525,
+      "report": "              precision    recall  f1-score   support\n\n           0       0.61      1.00      0.76       123\n           1       0.00      0.00      0.00        77\n\n    accuracy                           0.61       200\n   macro avg       0.31      0.50      0.38       200\nweighted avg       0.38      0.61      0.47       200\n"
+    }
+  }
+}
